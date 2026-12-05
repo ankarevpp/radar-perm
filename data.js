@@ -1,0 +1,43 @@
+const DISTRICTS = {
+  'индустриальный': { lat: 58.06, lng: 56.30, name: 'Индустриальный район', type: 'district' },
+  'свердловский': { lat: 58.00, lng: 56.30, name: 'Свердловский район', type: 'district' },
+  'ленинский': { lat: 58.01, lng: 56.23, name: 'Ленинский район', type: 'district' },
+  'мотовилихинский': { lat: 58.03, lng: 56.28, name: 'Мотовилихинский район', type: 'district' },
+  'орджоникидзевский': { lat: 58.08, lng: 56.33, name: 'Орджоникидзевский район', type: 'district' },
+  'кировский': { lat: 58.00, lng: 56.15, name: 'Кировский район', type: 'district' },
+  'дзержинский': { lat: 58.03, lng: 56.18, name: 'Дзержинский район', type: 'district' },
+  'пермь': { lat: 58.01, lng: 56.25, name: 'Пермь', type: 'city' },
+  'александровск': { lat: 59.16, lng: 57.57, name: 'Александровск', type: 'city' },
+  'березники': { lat: 59.40, lng: 56.80, name: 'Березники', type: 'city' },
+  'гремячинск': { lat: 58.56, lng: 57.85, name: 'Гремячинск', type: 'city' },
+  'губаха': { lat: 58.88, lng: 57.60, name: 'Губаха', type: 'city' },
+  'добрянка': { lat: 58.47, lng: 56.42, name: 'Добрянка', type: 'city' },
+  'кизел': { lat: 59.05, lng: 57.65, name: 'Кизел', type: 'city' },
+  'краснокамск': { lat: 58.08, lng: 55.76, name: 'Краснокамск', type: 'city' },
+  'кудымкар': { lat: 59.02, lng: 54.66, name: 'Кудымкар', type: 'city' },
+  'кунгур': { lat: 57.43, lng: 56.94, name: 'Кунгур', type: 'city' },
+  'лысьва': { lat: 58.10, lng: 57.80, name: 'Лысьва', type: 'city' },
+  'соликамск': { lat: 59.63, lng: 56.77, name: 'Соликамск', type: 'city' },
+  'чайковский': { lat: 56.77, lng: 54.11, name: 'Чайковский', type: 'city' },
+  'чусовой': { lat: 58.29, lng: 57.81, name: 'Чусовой', type: 'city' },
+  'верещагино': { lat: 58.08, lng: 54.65, name: 'Верещагино', type: 'city' },
+  'горнозаводск': { lat: 58.37, lng: 58.32, name: 'Горнозаводск', type: 'city' },
+  'красновишерск': { lat: 60.40, lng: 57.08, name: 'Красновишерск', type: 'city' },
+  'нытва': { lat: 57.93, lng: 55.33, name: 'Нытва', type: 'city' },
+  'оса': { lat: 57.28, lng: 55.45, name: 'Оса', type: 'city' },
+  'оханск': { lat: 57.72, lng: 55.38, name: 'Оханск', type: 'city' },
+  'очер': { lat: 57.88, lng: 54.72, name: 'Очёр', type: 'city' },
+  'усолье': { lat: 59.42, lng: 56.68, name: 'Усолье', type: 'city' },
+  'чердынь': { lat: 60.40, lng: 56.48, name: 'Чердынь', type: 'city' },
+  'чермоз': { lat: 58.75, lng: 56.63, name: 'Чермоз', type: 'city' },
+  'чернушка': { lat: 56.50, lng: 56.07, name: 'Чернушка', type: 'city' }
+};
+const AIRPORT = { lat: 57.9146, lng: 56.0211, name: 'Аэропорт «Большое Савино»' };
+const DANGER_LEVELS = {
+  allclear: { level: 0, color: '#2ecc71', label: 'Отбой опасности' },
+  attention: { level: 1, color: '#f1c40f', label: 'Внимание' },
+  danger: { level: 2, color: '#e74c3c', label: 'Опасность' },
+  shotdown: { level: 3, color: '#ff0000', label: 'Сбитие' },
+  airport: { level: 4, color: '#ff0000', label: 'Ограничение полётов' },
+  airport_clear: { level: 0, color: '#2ecc71', label: 'Ограничения сняты' }
+};
