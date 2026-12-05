@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Радар Пермского края</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <h1>🛰️ Радар Пермского края</h1>
+    <button id="locateBtn">📍 Я здесь</button>
+  </header>
+  <div id="statusBar">Загрузка...</div>
+  <div id="map"></div>
+  <div id="legend">
+    <span><i class="dot allclear"></i> Отбой</span>
+    <span><i class="dot att"></i> Внимание</span>
+    <span><i class="dot dan"></i> Опасность</span>
+    <span><i class="dot sd"></i> Сбитие</span>
+    <span><i class="dot airport"></i> Аэропорт</span>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
