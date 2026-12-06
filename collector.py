@@ -4,14 +4,14 @@ import re
 from datetime import datetime, timezone
 from telethon import TelegramClient
 from telethon.sessions import StringSession
-Берем данные из секретов GitHub
+# Берем данные из секретов GitHub
 api_id = int(os.environ.get('API_ID'))
 api_hash = os.environ.get('API_HASH')
 tg_session = os.environ.get('TG_SESSION')
-ЗАМЕНИ НА СВОЙ КАНАЛ (например, '@perm_radar')
+# ЗАМЕНИ НА СВОЙ КАНАЛ (например, '@perm_radar')
 CHANNEL = '@perm_bpla'
 OUTPUT_FILE = 'messages.json'
-Подключаемся через сохраненную сессию (без прокси!)
+# Подключаемся через сохраненную сессию (без прокси!)
 client = TelegramClient(StringSession(tg_session), api_id, api_hash)
 DISTRICTS = [
 'индустриальный','свердловский','ленинский','мотовилихинский',
