@@ -7,7 +7,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
 const regionLayer = L.layerGroup().addTo(map);
 const eventLayer = L.layerGroup().addTo(map);
 let regionGeoJsonLayer = null, regionGeoData = null;
-fetch('/perm_krai.geojson').then(r => r.json()).then(d => { regionGeoData = d; }).catch(() => {});
+fetch('./perm_krai.geojson').then(r => r.json()).then(d => { regionGeoData = d; }).catch(() => {});
 
 function freshness(d) { const diff = Date.now() - new Date(d).getTime(); return Math.max(0, Math.min(1, 1 - diff / 86400000)); }
 function makePulseIcon(c) { return L.divIcon({ className: '', html: <div class="pulse" style="--c:${c}"></div>, iconSize: [24,24], iconAnchor: [12,12] }); }
@@ -48,7 +48,7 @@ else if (allClearActive) { bar.textContent = '🟢 Отбой опасности
 else if (maxLevel > 0) { bar.textContent = {1:'🟡 Внимание',2:'🔴 Опасность',3:'🟥 Сбитие'}[maxLevel] || 'Событие'; bar.style.background = maxLevel >= 3 ? 'rgba(255,180,180,0.95)' : 'rgba(255,245,180,0.95)'; }
 else { bar.textContent = '⚪ Нет активных событий'; bar.style.background = 'rgba(255,255,255,0.92)'; }
 }
-function load() { fetch('/messages.json?t=' + Date.now()).then(r => r.json()).then(render).catch(e => console.warn(e)); }
+function load() { fetch('./messages.json?t=' + Date.now()).then(r => r.json()).then(render).catch(e => console.warn(e)); }
 load(); setInterval(load, 30000);
 document.getElementById('locateBtn').addEventListener('click', () => {
 const go = (lat,lng) => { L.circleMarker([lat,lng],{radius:8,color:'#fff',weight:2,fillColor:'#ffcc00',fillOpacity:1}).addTo(map).bindPopup('Вы здесь').openPopup(); map.setView([lat,lng],11); };
