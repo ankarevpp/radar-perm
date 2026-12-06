@@ -7,7 +7,6 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
 const regionLayer = L.layerGroup().addTo(map);
 const eventLayer = L.layerGroup().addTo(map);
 let regionGeoJsonLayer = null, regionGeoData = null;
-fetch('./karta_perm.geojson').then(r => r.json()).then(d => { regionGeoData = d; }).catch(() => {});
 
 function freshness(d) { const diff = Date.now() - new Date(d).getTime(); return Math.max(0, Math.min(1, 1 - diff / 86400000)); }
 
@@ -40,10 +39,15 @@ else if (maxLevel > 0) { fillColor = maxColor; borderColor = maxColor; fillOpaci
 else { fillColor = '#ccc'; borderColor = '#888'; fillOpacity = 0.02; }
 
 if (regionGeoData) {
-    if (regionGeoJsonLayer) regionLayer.removeLayer(regionGeoJsonLayer);
-    regionGeoJsonLayer = L.geoJSON(regionGeoData, { style: { color: borderColor, weight: 2, fillColor, fillOpacity, opacity: 0.6 } }).addTo(regionLayer);
-}
-
+        if (regionGeoJsonLayer) regionLayer.removeLayer(regionGeoJsonLayer);
+        regionGeoJsonLayer = L.geoJSON(regionGeoData, { style: { color: borderColor, weight: 2, fillColor, fillOpacity, opacity: 0.6 } }).addTo(regionLayer);
+    } else {
+        // Если файла с границами нет, красим весь фон карты в зависимости от опасности
+        if (fillOpacity > 0.1) {
+             map.getContainer().style.backgroundColor = fillColor;
+             map.getContainer().style.opacity = '0.5';
+        }
+    }
 sorted.forEach(item => {
     if (['allclear','airport','airport_clear'].includes(item.danger_level)) return;
     const loc = DISTRICTS[item.location]; const info = DANGER_LEVELS[item.danger_level]; 
