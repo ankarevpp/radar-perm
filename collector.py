@@ -9,7 +9,7 @@ api_id = int(os.environ.get('API_ID'))
 api_hash = os.environ.get('API_HASH')
 tg_session = os.environ.get('TG_SESSION')
 # ЗАМЕНИ НА СВОЙ КАНАЛ (например, '@perm_radar')
-CHANNEL = '@perm_bpla'
+CHANNEL = -1004303198907
 OUTPUT_FILE = 'messages.json'
 # Подключаемся через сохраненную сессию (без прокси!)
 client = TelegramClient(StringSession(tg_session), api_id, api_hash)
