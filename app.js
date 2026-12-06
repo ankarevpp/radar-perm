@@ -7,7 +7,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
 const regionLayer = L.layerGroup().addTo(map);
 const eventLayer = L.layerGroup().addTo(map);
 let regionGeoJsonLayer = null, regionGeoData = null;
-fetch('./perm_krai.geojson').then(r => r.json()).then(d => { regionGeoData = d; }).catch(() => {});
+fetch('./map.geojson').then(r => r.json()).then(d => { regionGeoData = d; }).catch(() => {});
 
 function freshness(d) { const diff = Date.now() - new Date(d).getTime(); return Math.max(0, Math.min(1, 1 - diff / 86400000)); }
 
