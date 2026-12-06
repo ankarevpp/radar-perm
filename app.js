@@ -60,9 +60,9 @@ sorted.forEach(item => {
 if (lastAirport && lastAirport.danger_level === 'airport') L.marker([AIRPORT.lat, AIRPORT.lng], { icon: makeCrossIcon() }).bindPopup(`<b>❌ Ограничение полётов</b><br>${AIRPORT.name}`).addTo(eventLayer);
 
 const bar = document.getElementById('statusBar');
-if (lastAirport && lastAirport.danger_level === 'airport') { bar.textContent = '❌ Ограничение полётов в аэропорту «Большое Савино»'; bar.style.background = 'rgba(255,200,200,0.95)'; }
-else if (allClearActive) { bar.textContent = '🟢 Отбой опасности'; bar.style.background = 'rgba(200,255,200,0.95)'; }
-else if (maxLevel > 0) { bar.textContent = {1:'🟡 Внимание',2:'🔴 Опасность',3:'🟥 Сбитие'}[maxLevel] || 'Событие'; bar.style.background = maxLevel >= 3 ? 'rgba(255,180,180,0.95)' : 'rgba(255,245,180,0.95)'; }
+if (lastAirport && lastAirport.danger_level === 'airport') { bar.textContent = '✈️❌ Ограничение полётов в аэропорту «Большое Савино»'; bar.style.background = 'rgba(255,200,200,0.95)'; }
+else if (allClearActive) { bar.textContent = '✅ Отбой опасности'; bar.style.background = 'rgba(200,255,200,0.95)'; }
+else if (maxLevel > 0) { bar.textContent = {1:'⚠️ Внимание',2:'❗ Опасность',3:'💥 Сбитие'}[maxLevel] || 'Событие'; bar.style.background = maxLevel >= 3 ? 'rgba(255,180,180,0.95)' : 'rgba(255,245,180,0.95)'; }
 else { bar.textContent = '⚪️ Нет активных событий'; bar.style.background = 'rgba(255,255,255,0.92)'; }
 }
 
